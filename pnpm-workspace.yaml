@@ -1,4 +1,11 @@
 packages:
-  - "packages/*"
+  - apps/*
+  - libs/*
 
 autoInstallPeers: true
+
+onlyBuiltDependencies:
+  - '@swc/core'
+  - esbuild
+  - nx
+  - unrs-resolver
