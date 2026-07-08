@@ -4,6 +4,7 @@ import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
 import { number, z } from 'zod';
 import { KnowledgeGroup } from './knowledge_group.schema';
 import { jsonb } from 'drizzle-orm/pg-core';
+import { User } from './user.schema';
 
 
 export const KnowledgeSourceTypeEnum = {
@@ -26,6 +27,7 @@ export const KnowledgeSource = pgTable('knowledge_source', {
     content: text('content'),
     url: text('url'),
     metadata: jsonb('metadata'),
+    createdBy: bigint('created_by', { mode: 'number' }).notNull().references(() => User.id),
     knowledgeGroupId: bigint('knowledge_group_id', { mode: 'number' }).notNull().references(() => KnowledgeGroup.id),
     ...timestamps,
 });

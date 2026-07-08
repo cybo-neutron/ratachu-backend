@@ -1,13 +1,15 @@
 import { timestamps } from '../lib/timestamps';
-import { pgTable, text, bigserial, pgEnum } from 'drizzle-orm/pg-core';
+import { pgTable, text, bigserial, pgEnum, bigint } from 'drizzle-orm/pg-core';
 import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
 import { z } from 'zod';
+import { User } from './user.schema';
 
 
 export const KnowledgeGroup = pgTable('knowledge_group', {
     id: bigserial('id', { mode: 'number' }).primaryKey(),
     name: text('name').notNull(),
     description: text('description'),
+    createdBy: bigint('created_by', { mode: 'number' }).notNull().references(() => User.id),
     ...timestamps,
 });
 
