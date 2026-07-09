@@ -15,7 +15,7 @@
     }
   },
   "dependencies": {
-    "@org/utils": "workspace:*",
+    "@ratachu/utils": "workspace:*",
     "drizzle-orm": "^0.45.2",
     "drizzle-zod": "^0.8.3",
     "pg": "^8.21.0",
