@@ -23,13 +23,15 @@ export interface PaginatedKnowledgeGroupsResult {
 export async function createKnowledgeGroup(
   data: KnowledgeGroupInsertSchema
 ): Promise<KnowledgeGroupSchema> {
-  const { name, description } = data;
+  const { name, description, createdBy,accountId } = data;
 
   const [group] = await db
     .insert(KnowledgeGroup)
     .values({
       name,
       description,
+      createdBy,
+      accountId
     })
     .returning();
 

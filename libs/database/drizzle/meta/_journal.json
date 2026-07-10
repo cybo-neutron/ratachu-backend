@@ -8,6 +8,13 @@
       "when": 1783646810187,
       "tag": "0000_big_mentallo",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1783697303312,
+      "tag": "0001_minor_mach_iv",
+      "breakpoints": true
     }
   ]
 }

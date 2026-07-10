@@ -9,7 +9,7 @@ import { eq } from 'drizzle-orm';
 export async function createKnowledgeSource(
   data: KnowledgeSourceInsertSchema
 ): Promise<KnowledgeSourceSchema> {
-  const { name, type, content, url, metadata, knowledgeGroupId } = data;
+  const { name, type, content, url, metadata, knowledgeGroupId, accountId } = data;
 
   const [source] = await db
     .insert(KnowledgeSource)
@@ -20,6 +20,7 @@ export async function createKnowledgeSource(
       url,
       metadata,
       knowledgeGroupId,
+      accountId
     })
     .returning();
 
