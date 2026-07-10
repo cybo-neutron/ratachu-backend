@@ -17,6 +17,8 @@ export async function handleCreateKnowledgeGroup(
       name: z.string().min(1, 'Name is required'),
       description: z.string().optional(),
       createdBy: z.coerce.number().int().positive('createdBy must be a positive integer'),
+      accountId: z.coerce.number().int().positive('accountId must be a positive integer'),
+
     });
 
     const parsed = schema.safeParse(request.body);

@@ -1,6 +1,6 @@
 import { timestamps } from '../lib/timestamps';
 import { boolean } from 'drizzle-orm/pg-core';
-import { pgTable, varchar, text, bigserial, pgEnum } from 'drizzle-orm/pg-core';
+import { pgTable, varchar, text, bigserial } from 'drizzle-orm/pg-core';
 import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
 import { z } from 'zod';
 
