@@ -5,26 +5,6 @@ import knowledgeGroupRoutes from './knowledge_group.route';
 import knowledgeSourceRoutes from './knowledge_source.route';
 import resourceRoutes from './resource.route';
 
-// export default async function (fastify: FastifyInstance) {
-//   // Register all the sub-routes
-//   await fastify.register(authRoutes);
-//   await fastify.register(userRoutes);
-//   await fastify.register(knowledgeGroupRoutes);
-//   await fastify.register(knowledgeSourceRoutes);
-//   await fastify.register(resourceRoutes);
-
-//   fastify.get('/', async function () {
-//     return {
-//       routes: [
-//         '/auth',
-//         '/users',
-//         '/knowledge-groups',
-//         '/knowledge-sources',
-//         '/resources',
-//       ],
-//     };
-//   });
-// }
 
 export default async function (fastify: FastifyInstance) {
   fastify.register(userRoutes, {

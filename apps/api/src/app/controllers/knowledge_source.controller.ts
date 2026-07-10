@@ -17,8 +17,8 @@ export async function handleCreateKnowledgeSource(
       name: z.string().optional(),
       type: z.enum(['pdf', 'video', 'website', 'text', 'other']),
       content: z.string().optional(),
-      url: z.string().url().optional().or(z.literal('')),
-      metadata: z.record(z.any()).optional(),
+      url: z.url().optional().or(z.literal('')),
+      metadata: z.object(z.any()).optional(),
       createdBy: z.coerce.number().int().positive('createdBy must be a positive integer'),
       knowledgeGroupId: z.coerce.number().int().positive('knowledgeGroupId must be a positive integer'),
     });
@@ -92,8 +92,8 @@ export async function handleUpdateKnowledgeSource(
         name: z.string().optional(),
         type: z.enum(['pdf', 'video', 'website', 'text', 'other']).optional(),
         content: z.string().optional(),
-        url: z.string().url().optional().or(z.literal('')),
-        metadata: z.record(z.any()).optional(),
+        url: z.url().optional().or(z.literal('')),
+        metadata: z.object(z.any()).optional(),
         knowledgeGroupId: z.coerce.number().int().positive().optional(),
       }),
     });

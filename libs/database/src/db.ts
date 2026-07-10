@@ -1,5 +1,5 @@
 import { drizzle } from "drizzle-orm/node-postgres";
-import { logger } from '@org/utils'
+import { logger } from '@ratachu/utils'
 
 let db: any;
 try {

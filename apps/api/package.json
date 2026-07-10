@@ -99,8 +99,12 @@
   },
   "dependencies": {
     "@fastify/autoload": "~6.0.3",
+    "@fastify/cors": "^11.3.0",
     "@fastify/sensible": "~6.0.2",
     "@ratachu/database": "workspace:*",
+    "@ratachu/utils": "workspace:*",
+    "@types/bcrypt": "^6.0.0",
+    "@types/jsonwebtoken": "^9.0.10",
     "bcrypt": "^6.0.0",
     "fastify": "~5.2.1",
     "fastify-plugin": "~5.0.1",

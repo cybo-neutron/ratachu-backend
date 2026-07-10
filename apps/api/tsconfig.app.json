@@ -9,6 +9,11 @@
   "include": ["src/**/*.ts"],
   "exclude": [],
   "references": [
-    { "path": "../../libs/database" }
+    {
+      "path": "../../libs/utils/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/database/tsconfig.lib.json"
+    }
   ]
 }
