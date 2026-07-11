@@ -6,7 +6,25 @@ import {
   getAllAccounts,
   updateAccount,
   deleteAccount,
+  createAccountUser,
+  getAccountUsersByUserId,
 } from '@ratachu/database';
+
+export async function handleGetUserAccounts(
+  request: FastifyRequest,
+  reply: FastifyReply
+) {
+  try {
+    const userId = request.user?.id;
+    if (!userId) {
+      return reply.status(401).send({ error: 'Unauthorized: Missing user' });
+    }
+    const accounts = await getAccountUsersByUserId(userId);
+    return reply.send(accounts);
+  } catch (error: any) {
+    return reply.status(500).send({ error: error.message });
+  }
+}
 
 export async function handleCreateAccount(
   request: FastifyRequest,
@@ -22,12 +40,26 @@ export async function handleCreateAccount(
     if (!parsed.success) {
       return reply.status(400).send({ error: parsed.error.format() });
     }
+
     const account = await createAccount(parsed.data);
+
+    // Automatically link the creator to the account with ADMIN role
+    const userId = request.user?.id;
+    if (userId) {
+      await createAccountUser({
+        accountId: account.id,
+        userId: userId,
+        role: 'admin',
+        isActive: true,
+      });
+    }
+
     return reply.status(201).send(account);
   } catch (error: any) {
     return reply.status(400).send({ error: error.message });
   }
 }
+
 
 export async function handleGetAccountById(
   request: FastifyRequest,

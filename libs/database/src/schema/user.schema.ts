@@ -2,8 +2,16 @@ import { timestamps } from '../lib/timestamps';
 import { boolean } from 'drizzle-orm/pg-core';
 import { pgTable, varchar, text, bigserial, pgEnum } from 'drizzle-orm/pg-core';
 import { createInsertSchema } from 'drizzle-zod';
-import { z } from 'zod';
+import { string, z } from 'zod';
 
+
+enum VerificationStatus {
+  VERIFIED = "VERIFIED",
+  PENDING = "PENDING",
+  REJECTED = "REJECTED"
+}
+
+export const verificationStatusEnum = pgEnum('verification_status', Object.values(VerificationStatus) as [string, ...string[]]);
 
 export const User = pgTable('user', {
   id: bigserial('id', { mode: 'number' }).primaryKey(),
@@ -13,6 +21,7 @@ export const User = pgTable('user', {
   password: text('password').notNull(),
   avatarUrl: text('avatar_url'),
   isActive: boolean('is_active').default(true).notNull(),
+  verificationStatus: verificationStatusEnum('verification_status').default(VerificationStatus.PENDING).notNull(),
   ...timestamps,
 });
 

@@ -83,7 +83,7 @@ export async function handleLogin(
 
     // Sign JWT
     const token = jwt.sign(
-      { userId: user.id, email: user.email },
+      { id: user.id, email: user.email },
       JWT_SECRET,
       { expiresIn: '7d' }
     );
