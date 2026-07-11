@@ -4,12 +4,13 @@ import {
   KnowledgeGroupInsertSchema,
   KnowledgeGroupSchema,
 } from '../schema/knowledge_group.schema';
-import { eq, ilike, sql } from 'drizzle-orm';
+import { eq, ilike, sql, and } from 'drizzle-orm';
 
 export interface PaginatedKnowledgeGroupsParams {
   page: number;
   limit: number;
   search?: string;
+  accountId?: number;
 }
 
 export interface PaginatedKnowledgeGroupsResult {
@@ -56,19 +57,25 @@ export async function getKnowledgeGroupById(
 export async function getAllKnowledgeGroups(
   params: PaginatedKnowledgeGroupsParams
 ): Promise<PaginatedKnowledgeGroupsResult> {
-  const { page, limit, search } = params;
+  const { page, limit, search, accountId } = params;
   const offset = (page - 1) * limit;
 
   const searchCondition = search
     ? ilike(KnowledgeGroup.name, `%${search}%`)
     : undefined;
 
+  const conditions = [];
+  if (searchCondition) conditions.push(searchCondition);
+  if (accountId !== undefined) conditions.push(eq(KnowledgeGroup.accountId, accountId));
+
+  const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+
   const [knowledgeGroups, countResult] = await Promise.all([
-    db.select().from(KnowledgeGroup).where(searchCondition).limit(limit).offset(offset),
+    db.select().from(KnowledgeGroup).where(whereClause).limit(limit).offset(offset),
     db
       .select({ count: sql<number>`cast(count(*) as int)` })
       .from(KnowledgeGroup)
-      .where(searchCondition),
+      .where(whereClause),
   ]);
 
   const total = countResult[0]?.count ?? 0;

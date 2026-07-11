@@ -1,3 +1,4 @@
+import { logger } from '@ratachu/utils';
 import { db } from '../db';
 import {
   KnowledgeSource,
@@ -9,7 +10,10 @@ import { eq } from 'drizzle-orm';
 export async function createKnowledgeSource(
   data: KnowledgeSourceInsertSchema
 ): Promise<KnowledgeSourceSchema> {
-  const { name, type, content, url, metadata, knowledgeGroupId, accountId } = data;
+  const { name, type, content, url, metadata, knowledgeGroupId, accountId, createdBy } = data;
+  logger.info({
+     name, type, content, url, metadata, knowledgeGroupId, accountId, createdBy 
+  })
 
   const [source] = await db
     .insert(KnowledgeSource)
@@ -20,7 +24,8 @@ export async function createKnowledgeSource(
       url,
       metadata,
       knowledgeGroupId,
-      accountId
+      accountId,
+      createdBy
     })
     .returning();
 

@@ -7,6 +7,7 @@ import {
   updateKnowledgeSource,
   deleteKnowledgeSource,
 } from '@ratachu/database';
+import { logger } from '@ratachu/utils';
 
 export async function handleCreateKnowledgeSource(
   request: FastifyRequest,
@@ -21,6 +22,7 @@ export async function handleCreateKnowledgeSource(
       metadata: z.object(z.any()).optional(),
       createdBy: z.coerce.number().int().positive('createdBy must be a positive integer'),
       knowledgeGroupId: z.coerce.number().int().positive('knowledgeGroupId must be a positive integer'),
+      accountId: z.coerce.number().int().positive('accountId must be a positive integer'),
     });
 
     const parsed = schema.safeParse(request.body);
@@ -30,6 +32,7 @@ export async function handleCreateKnowledgeSource(
     const source = await createKnowledgeSource(parsed.data as any);
     return reply.status(201).send(source);
   } catch (error: any) {
+    logger.error(error)
     return reply.status(400).send({ error: error.message });
   }
 }

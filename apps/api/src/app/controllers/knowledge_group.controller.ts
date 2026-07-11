@@ -65,14 +65,15 @@ export async function handleGetAllKnowledgeGroups(
       page: z.coerce.number().int().positive().default(1),
       limit: z.coerce.number().int().positive().default(20),
       search: z.string().optional(),
+      accountId: z.coerce.number().int().positive().optional(),
     });
 
     const parsed = schema.safeParse(request.query);
     if (!parsed.success) {
       return reply.status(400).send({ error: parsed.error.format() });
     }
-    const { page, limit, search } = parsed.data;
-    const result = await getAllKnowledgeGroups({ page, limit, search });
+    const { page, limit, search, accountId } = parsed.data;
+    const result = await getAllKnowledgeGroups({ page, limit, search, accountId });
     return reply.send(result);
   } catch (error: any) {
     return reply.status(500).send({ error: error.message });
