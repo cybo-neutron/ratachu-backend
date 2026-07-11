@@ -5,6 +5,7 @@ import accountRoutes from './account.route';
 import knowledgeGroupRoutes from './knowledge_group.route';
 import knowledgeSourceRoutes from './knowledge_source.route';
 import resourceRoutes from './resource.route';
+import knowledgeEmbeddingRoutes from './knowledge_embedding.route';
 
 
 export default async function (fastify: FastifyInstance) {
@@ -30,6 +31,10 @@ export default async function (fastify: FastifyInstance) {
 
   fastify.register(resourceRoutes, {
     prefix: '/v1/resources',
+  });
+
+  fastify.register(knowledgeEmbeddingRoutes, {
+    prefix: '/v1/knowledge-embeddings',
   });
 
 
