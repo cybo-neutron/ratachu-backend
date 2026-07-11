@@ -7,7 +7,7 @@ import {
   updateAccount,
   deleteAccount,
   createAccountUser,
-  getAccountUsersByUserId,
+  getAccountsByUserId,
 } from '@ratachu/database';
 import { logger } from '@ratachu/utils';
 
@@ -20,7 +20,7 @@ export async function handleGetUserAccounts(
     if (!userId) {
       return reply.status(401).send({ error: 'Unauthorized: Missing user' });
     }
-    const accounts = await getAccountUsersByUserId(userId);
+    const accounts = await getAccountsByUserId(userId);
     return reply.send(accounts);
   } catch (error: any) {
     return reply.status(500).send({ error: error.message });
