@@ -9,6 +9,7 @@ import {
   createAccountUser,
   getAccountUsersByUserId,
 } from '@ratachu/database';
+import { logger } from '@ratachu/utils';
 
 export async function handleGetUserAccounts(
   request: FastifyRequest,

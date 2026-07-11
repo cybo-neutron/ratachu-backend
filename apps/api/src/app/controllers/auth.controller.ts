@@ -147,12 +147,12 @@ export async function handleMe(request: FastifyRequest, reply: FastifyReply) {
       return reply.status(401).send({ error: 'Unauthorized: Invalid token' });
     }
 
-    if (!decoded || !decoded.userId) {
+    if (!decoded || !decoded.id) {
       return reply.status(401).send({ error: 'Unauthorized: Invalid token payload' });
     }
 
     // Retrieve user by ID
-    const user = await getUserById({ id: decoded.userId });
+    const user = await getUserById({ id: decoded.id });
     if (!user) {
       return reply.status(401).send({ error: 'Unauthorized: User not found' });
     }

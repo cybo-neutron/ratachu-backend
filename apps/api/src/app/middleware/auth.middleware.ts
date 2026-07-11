@@ -37,7 +37,7 @@ export async function authenticationMiddleware(
             return reply.status(401).send({ message: 'Unauthorized: Invalid token' });
         }
 
-        if (!decodedToken || !decodedToken.userId) {
+        if (!decodedToken || !decodedToken.id) {
             return reply
                 .status(401)
                 .send({ message: 'Unauthorized: Malformed token payload' });
